@@ -1,0 +1,13 @@
+-START-OF-DATA-
+        0.0  0.050
+   300000.0  0.050
+   300000.0  0.000
+999999999.0  0.000
+-END-OF-DATA-
+
+NOTE: values are PgC yr-1 with bg_par_atm_force_scale_val_3=8.333333333333333E13.
+Signal times are experiment years; bg_par_atm_force_scale_time_3=1.0.
+Duplicate 300000.0 entries retain the template's abrupt step convention.
+Constant EXTRA emission rate over 0-300 kyr = 0.050 PgC yr-1.
+Integrated EXTRA carbon over 0-300 kyr = 15000 PgC.
+After 300000 yr the extra flux is zero; background ROKGEM outgassing is unchanged.

@@ -1,0 +1,14 @@
+-START-OF-DATA-
+        0.0  0.080
+   100000.0  0.080
+   100000.0  0.050
+   200000.0  0.050
+   200000.0  0.020
+   300000.0  0.020
+   300000.0  0.000
+999999999.0  0.000
+-END-OF-DATA-
+
+NOTE: values are PgC yr-1 with bg_par_atm_force_scale_val_3=8.3333E13.
+Integrated extra carbon over 0-300 kyr = 15000 PgC.
+
