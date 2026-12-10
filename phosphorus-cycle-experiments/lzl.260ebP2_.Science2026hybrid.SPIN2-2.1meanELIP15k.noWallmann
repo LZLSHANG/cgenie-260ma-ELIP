@@ -1,0 +1,147 @@
+# ===================================================================
+# POST-300 KYR MEAN15k CONTINUATION: GROUP C
+# Experiment: lzl.260ebP2_.Science2026hybrid.SPIN2-2.1meanELIP15k.noWallmann
+# REQUIRED restart: lzl.260ebP2_.Science2026hybrid.SPIN2-2.1meanELIP15k
+# Base config: muffin.CBSR.260ebP2_721.LZL.config
+# Pass the REQUIRED restart as the fifth argument of runmuffin.sh.
+# Runtime is supplied as its fourth argument; no new duration is imposed.
+# Branch year 0 corresponds to ELIP event year 300000.
+#
+# External P: dynamic (unchanged)
+# Wallmann O2-dependent C:P remineralization: OFF.
+# Turning Wallmann OFF does not disable all sediment P regeneration.
+# All branches inherit the same 300 kyr ocean, atmosphere and sediment
+# state. Do not reset the ocean P inventory or re-equilibrate the restart.
+# Keep the parent P-only production and other non-target parameters.
+# Extra ELIP carbon = 0; background carbon outgassing is unchanged.
+#
+# Use the same S72 bathymetry and reef-mask FILE CONTENTS as the parent.
+# The legacy reef filename contains 'blank' but is not an empty mask.
+# Use a new output name; never overwrite the parent output/restart.
+# ===================================================================
+
+# --- FULLY COUPLED RUN: NO GEMlite ACCELERATION --------------------
+ma_flag_gemlite=.false.
+# Branch time 0 = 300000 yr since the onset of ELIP emissions.
+bg_par_misc_t_start=0.0
+ea_36=y
+
+ea_dosc=.false.
+go_dosc=.false.
+gs_dosc=.false.
+
+# Initial-value consistency only: continuation loads atmospheric O2
+# from the 300 kyr MEAN15k restart. This does not restore O2.
+ac_atm_init_6=0.2095
+
+# --- BIOLOGICAL NEW PRODUCTION: P-ONLY ----------------------------
+bg_par_bio_prodopt='1N1T_PO4MM'
+bg_par_bio_k0_PO4=8.9876E-06
+bg_par_bio_c0_PO4=8.9369E-07
+gm_ocn_select_6=.false.
+gm_ocn_select_18=.false.
+gm_ocn_select_28=.false.
+gm_ocn_select_30=.false.
+gm_sed_select_6=.false.
+bg_par_bio_red_PON_ALK=0.0
+
+# --- EXPORT AND REMINERALIZATION ----------------------------------
+bg_par_bio_red_DOMfrac=0.66
+bg_ctrl_force_CaCO3toPOCrainratio=.false.
+bg_opt_bio_CaCO3toPOCrainratio='FIXED'
+bg_par_bio_red_POC_CaCO3=0.033
+bg_par_bio_red_POC_CaCO3_pP=0.0
+bg_par_bio_remin_DOMlifetime=0.5
+bg_par_bio_remin_POC_frac2=0.0557
+bg_par_bio_remin_POC_eL1=589.9451
+bg_par_bio_remin_POC_eL2=1000000.0
+bg_par_bio_remin_CaCO3_frac2=0.45
+bg_par_bio_remin_CaCO3_eL1=1.8905E+03
+bg_par_bio_remin_CaCO3_eL2=1000000.0
+bg_par_bio_remin_sinkingrate_physical=9.9E9
+bg_par_bio_remin_sinkingrate_reaction=125.0
+bg_par_bio_geochem_tau=45.0
+
+# Retain SPIN2-2.1's redox treatment for this matched continuation.
+# Negative-concentration sensitivity tests are separate experiments.
+bg_ctrl_bio_remin_negO2_fix=.false.
+
+# --- SEDIMENTS: INHERITED SPIN2-2.1 S72 COUPLED-DEPTH BRANCH -------
+sg_par_sed_topo_D_name='260ebP2_.depth.S72.coupled.dat'
+sg_par_sedcore_save_mask_name='260ebP2_.sedcoremask.S72.dat'
+sg_par_sed_Dmax_neritic=1000.0
+sg_ctrl_sed_neritic_reef_force=.false.
+sg_par_sed_reef_mask_name='260ebP2_.reefmask.S72.blank.dat'
+sg_par_sed_CaCO3burialTOT=0.0
+sg_par_sed_CaCO3burial=0.0
+sg_par_sed_reef_CaCO3precip_sf=1.5E-4
+sg_par_sed_reef_CaCO3precip_exp=1.0
+sg_par_sed_reef_calcite=.true.
+sg_par_sed_CaCO3precip_sf=0.0
+sg_par_sed_diagen_CaCO3opt='ridgwell2001lookup'
+sg_ctrl_sed_bioturb=.false.
+sg_par_sed_fdet=0.220
+sg_ctrl_sed_conv_sed_ocn_old=.false.
+sg_par_sed_diagen_Corgopt='dunne2007'
+sg_par_sed_diagen_fracCpres_scale=1.6
+# Disable O2-dependent Wallmann C:P remineralization.
+sg_ctrl_sed_diagen_fracC2Ppres_wallmann2010=.false.
+# Match the parent run: do NOT override the calculated POP return.
+sg_ctrl_sed_dunne2007_remin_POP=.false.
+sg_par_sed_diag_fracSiweath=0.3818
+# Inherited diagnostic assumption; not the extra-emission isotope.
+sg_par_sed_diag_volcanicd13C=-6.0
+sg_par_sed_diag_P2ALK=0.0
+
+# --- ROKGEM: CARBON WEATHERING AND BACKGROUND OUTGASSING UNCHANGED --
+bg_ctrl_force_sed_closedsystem=.false.
+rg_ctrl_force_sed_closedsystem=.false.
+rg_opt_weather_T_Ca=.true.
+rg_opt_weather_T_Si=.true.
+rg_opt_calibrate_T_0D=.false.
+rg_opt_calibrate_T_2D=.false.
+rg_par_ref_T0=11.580897091026424
+
+rg_par_weather_CaCO3=9190068158781.0293
+rg_par_weather_CaSiO3=5675781337791.3242
+rg_par_outgas_CO2=7554934946587.3818
+# Background volcanic source isotope remains unchanged.
+rg_par_outgas_CO2_d13C=-6.0000000000000000
+rg_par_weather_CaCO3_d13C=1.6729268642621418
+rg_par_weather_CaSiO3_fracC=0.42615310193426753
+rg_par_weather_CaSiO3_fracC_d13C=-29.175250228914727
+rg_par_weather_CaSiO3_fracP=0.0
+# Dynamic external P: retain the original P-weathering coefficient.
+# Target basis: dynamic P input; original coefficient unchanged.
+# Fixed-P formula: (kerogen_fracP * CaSiO3_fracC + CaSiO3_fracP)
+#                 * reference CaSiO3 weathering; other P inputs = 0.
+rg_opt_weather_fixed_kerogenP=.false.
+rg_par_weather_kerogen_fracP=2.8886745576040134E-002
+# Explicitly retain zero apatite/direct P sources from parent data_ROKGEM.
+rg_par_weather_CaSiO3_fracCa5PO43=0.0
+rg_par_weather_Ca0PO41=0.0
+# Keep this zero: fixed_kerogenP also selects the associated ALK input.
+rg_par_weather_kerogen_fracALK=0.0000000000000000
+
+# --- POST-300 KYR: NO ADDITIONAL ELIP CARBON -----------------------
+# NONE disables prescribed tracer forcing; no 0-300 kyr emissions replay.
+# ROKGEM background outgassing remains active and unchanged.
+bg_par_forcing_name='NONE'
+bg_ctrl_force_sed_closedsystem_SUR=.false.
+rg_opt_short_circuit_atm=.false.
+rg_par_weather_CaSiO3_fracSi=1.0
+gm_ctrl_carbchem_noH3SiO4=.true.
+
+bg_par_windspeed_file='260ebP2_.windspeed_uvaa.dat'
+bg_par_gastransfer_a=1.044
+bg_ctrl_force_GOLDSTEInTS=.true.
+bg_par_Fgeothermal=100.0E-3
+
+# --- OUTPUT: RETAIN THE ELIP15k TEMPLATE SETTINGS -----------------
+bg_par_data_save_level=11
+bg_par_infile_sig_name='save_timeseries_EVERY000100.dat'
+bg_ctrl_data_save_2d=.true.
+bg_ctrl_data_save_3d=.true.
+bg_par_infile_slice_name='save_timeslice_EVERY010000.dat'
+bg_ctrl_debug_lvl0=.false.
+ma_debug_loop=1
